@@ -6,13 +6,13 @@
 |---|---|---|
 | Framework | Next.js (App Router) + TypeScript | Mismo stack que la app; se comparten tokens y criterios |
 | Render | Exportación estática (`output: 'export'`) | Sin servidor, carga rápida, hosting gratis |
-| Estilos | Tailwind CSS con los tokens de V2 | Rápido y consistente |
+| Estilos | Tailwind CSS con los tokens de V3 | Rápido y consistente |
 | Hosting | Firebase Hosting, sitio `landing` en el mismo proyecto de Firebase que la app | Gratis, SSL incluido, un solo panel |
 | Alternativa | Cloudflare Pages | Si Firebase Hosting queda corto. Vercel gratis no permite uso comercial |
 | Datos | Firestore (lista de espera y pre-registros), escritura desde el navegador | Gratis dentro de la cuota; no hace falta Cloud Functions |
 | Protección | Reglas de Firestore + App Check (reCAPTCHA Enterprise o v3) | Evitar spam en los formularios |
 | Analítica | GA4 (Firebase Analytics) + píxel de Meta | Medir campañas (LAN-05, MKT-04) |
-| Fuentes | `next/font/google` | Se sirven desde el propio dominio |
+| Fuentes | `next/font/local` + paquetes `@fontsource` | Se sirven desde el propio dominio; el build no depende de Google Fonts |
 | Precio y promo | Remote Config del proyecto compartido (`membership_price_ars`, `membership_promo_percent`, `membership_promo_until`), con valores por defecto en `.env` | Cambiar la promo sin publicar de nuevo |
 
 ## Estructura del código

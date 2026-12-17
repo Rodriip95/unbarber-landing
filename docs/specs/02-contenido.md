@@ -1,5 +1,7 @@
 # Spec 02 · Contenido
 
+> **Actualización 17 dic 2026.** Los textos vigentes están en `content/clientes.ts` y `content/barberos.ts`, reescritos según la app mobile 1.0.13: solicitudes, notificaciones y chat dentro de la app (ya no WhatsApp), Cortarme ahora a hasta 5 barberos, Sacar turno, mapa, reputación de los dos lados, Pendientes, Agenda e Historial del barbero. Membresía de barberos: USD 5 en un pago. "Disponible para cortarme" no se menciona mientras siga oculto en la app.
+
 Borrador de textos. Lo que está entre corchetes `[ ]` depende de una decisión pendiente y no se publica hasta tenerla.
 
 ## Reglas de tono
@@ -19,7 +21,7 @@ Borrador de textos. Lo que está entre corchetes `[ ]` depende de una decisión 
 - Título: **CLIENTES DE TU ZONA, CUANDO VOS ESTÁS DISPONIBLE.**
 - Bajada: Activás "Disponible ahora" y te llegan pedidos de gente que está cerca. Turnos, agenda y tus clientes en un solo lugar.
 - Botón principal: **REGISTRATE GRATIS**
-- Debajo del botón, en chico: Registro sin cargo. Después, membresía de acceso de pago único de $20.000 (hoy 100 % bonificada por lanzamiento). [Ver detalle](#faq-precio)
+- Debajo del botón, en chico: Membresía de USD 5, en un solo pago. Sin abono mensual. [Ver detalle](#faq-precio)
 
 ### Cómo funciona
 1. **Armás tu perfil.** Fotos de tus cortes, servicios, precios y horarios.
@@ -44,7 +46,7 @@ Borrador de textos. Lo que está entre corchetes `[ ]` depende de una decisión 
 
 ### Preguntas frecuentes
 - **¿Cuánto cuesta?** (`id="faq-precio"`, se arma con Remote Config en `components/Membership.tsx`)
-  Registrarte no cuesta nada. Para aparecer en búsquedas y recibir alertas de clientes pagás una membresía de acceso de **$20.000, en un solo pago**. No es un abono mensual. Promoción de lanzamiento: hoy 100 % bonificada [hasta fecha]. La promoción vale para quien se registra mientras está vigente: la conserva aunque después termine (decisión de Rodri, 20 nov 2026). Si no pagás la membresía, tu cuenta y tu perfil quedan guardados, pero dejás de recibir clientes.
+  Para aparecer en las búsquedas y recibir pedidos de clientes pagás una membresía de **USD 5, en un solo pago**. No es un abono mensual y no hay comisión por corte. Más adelante habrá una membresía mensual opcional con funciones extra (Rodri, 17 dic 2026: USD 1 por mes, funciones a definir; la landing todavía no publica ese precio). Si hay promoción, se muestra al lado del precio normal.
 - **¿Cómo pago la membresía?** Con Mercado Pago. Recibís la factura por mail.
 - **¿Me puedo arrepentir?** Sí. Tenés 10 días corridos desde el pago para pedir la devolución desde [Botón de arrepentimiento](/arrepentimiento).
 - **¿Tengo que tener local?** [Pendiente: decisión sobre barberos a domicilio y sin local.]

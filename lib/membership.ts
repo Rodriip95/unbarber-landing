@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { membershipDefaults } from "./config";
 import { getFirebaseApp } from "./firebase";
 
-export type Membership = { priceArs: number; promoPercent: number; promoUntil: string };
+export type Membership = { priceUsd: number; promoPercent: number; promoUntil: string };
 
 /**
  * Precio y promo de la membresía. Arranca con los valores de build y, si hay
@@ -18,11 +18,12 @@ export function useMembership(): Membership {
     (async () => {
       const app = await getFirebaseApp();
       if (!app) return;
-      const { getRemoteConfig, fetchAndActivate, getValue } = await import("firebase/remote-config");
+      const { getRemoteConfig, fetchAndActivate, getValue } =
+        await import("firebase/remote-config");
       const rc = getRemoteConfig(app);
       rc.settings.minimumFetchIntervalMillis = 60 * 60 * 1000;
       rc.defaultConfig = {
-        membership_price_ars: membershipDefaults.priceArs,
+        membership_price_usd: membershipDefaults.priceUsd,
         membership_promo_percent: membershipDefaults.promoPercent,
         membership_promo_until: membershipDefaults.promoUntil,
       };
@@ -33,7 +34,7 @@ export function useMembership(): Membership {
       }
       if (cancel) return;
       setM({
-        priceArs: getValue(rc, "membership_price_ars").asNumber(),
+        priceUsd: getValue(rc, "membership_price_usd").asNumber(),
         promoPercent: getValue(rc, "membership_promo_percent").asNumber(),
         promoUntil: getValue(rc, "membership_promo_until").asString(),
       });
@@ -46,11 +47,16 @@ export function useMembership(): Membership {
   return m;
 }
 
-export const formatArs = (n: number) =>
-  new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
+/** "USD 5" o "USD 2,50". */
+export const formatUsd = (n: number) =>
+  `USD ${new Intl.NumberFormat("es-AR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)}`;
 
 export function formatFecha(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric" }).format(d);
+  return new Intl.DateTimeFormat("es-AR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(d);
 }

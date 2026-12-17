@@ -1,55 +1,154 @@
 @import "tailwindcss";
 
-/* Tokens de la V2 "Poste" (docs/specs/03-diseno.md). No usar colores sueltos. */
+/* Tokens de la V3 (docs/specs/03-diseno.md). No usar colores sueltos. */
 @theme {
   --color-white: #ffffff;
-  --color-ink: #111111;
-  --color-red: #e0262b;
-  --color-blue: #1f49c7;
-  --color-red-soft: #fde7e7;
-  --color-blue-soft: #e6ecfb;
-  --color-gray: #f2f2f2;
-  --color-gray-text: #555555;
+  --color-cream: #f5f2ed;
+  --color-paper: #fbfaf7;
+  --color-ink: #182d26; /* verde oscuro: texto, fondos oscuros, botones */
+  --color-red: #c4523a; /* terracota: acento, itálicas sobre claro */
+  --color-blue: #425e78; /* azul: acento secundario */
+  --color-peach: #f2b48c; /* itálicas sobre fondo oscuro */
+  --color-sage: #c7cdc3; /* fondo de foto mientras carga */
+  --color-gray: #ebe6de;
+  --color-gray-text: #5b6560;
+  --color-line: #d9d4cb;
+  --color-line-dark: #3b4d46;
+  /* Colores de la app mobile (lib/theme/app_colors.dart) para las pantallas de ejemplo. */
+  --color-pine2: #233b32; /* tarjetas sobre fondo pino (modo barbero) */
+  --color-moss: #5a6e62; /* acento y botón del modo cliente */
+  --color-sage-soft: #e4e8e1;
+  --color-app-cream: #f6f3ee;
+  --color-app-paper: #fdf8ee;
+  --color-terra-soft: #f6e2db;
+  --color-ok: #3e7a4f;
 
-  --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-display: var(--font-dm-serif), Georgia, serif;
   --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
-
-  --radius-*: initial;
-  --shadow-hard: 4px 4px 0 0 #111111;
-  --shadow-hard-sm: 2px 2px 0 0 #111111;
 }
 
 @layer base {
-  * {
-    border-radius: 0;
-  }
   html {
     color-scheme: light;
+    scroll-behavior: smooth;
   }
   body {
-    background: var(--color-white);
+    background: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
+  }
+  /* Los títulos van en DM Serif Text; la itálica marca la parte emocional de la frase. */
+  .font-display em {
+    font-style: italic;
   }
 }
 
-/* Franja del poste: firma de la marca, solo como separador o en el logo. */
-.poste {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--color-red) 0 12px,
-    var(--color-white) 12px 24px,
-    var(--color-blue) 24px 36px,
-    var(--color-white) 36px 48px
-  );
+/* Animaciones de las pantallas de ejemplo. Se apagan con "reducir movimiento". */
+@keyframes pin-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -140%);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -92%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+}
+@keyframes notif-in {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+  16%,
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.anim-pin {
+  transform: translate(-50%, -100%);
+  animation: pin-drop 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+.anim-notif {
+  animation: notif-in 7s ease-in-out infinite;
+}
+.anim-msg {
+  animation: msg-in 0.5s ease-out both;
+}
+.anim-typing > span {
+  animation: typing 1.2s infinite;
+}
+.anim-typing > span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.anim-typing > span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.anim-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+/* Carrusel horizontal en el celu (como Pendientes en la app). */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

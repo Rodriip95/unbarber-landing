@@ -102,7 +102,7 @@ Eventos de analítica: ver [04-tecnica.md](04-tecnica.md#analítica).
 | Tema | Responsable | Bloquea |
 |---|---|---|
 | Zona piloto | Rodri (MKT-01) | Títulos, mapa, SEO, barrios del formulario |
-| Precio de membresía | Resuelto: $20.000, pago único, promo 100 % por Remote Config | — |
+| Precio de membresía | Resuelto (17 dic 2026): USD 5, pago único. Más adelante, mensual opcional de USD 1 con funciones extra | — |
 | Alcance de la promo | Resuelto: vale para quien se registra durante la promo | — |
 | Duración de la prueba | Rodri (NEG-02) | FAQ y sección de membresía |
 | ¿Hay membresía fundador? | Rodri | Sección 5 de `/barberos` |
