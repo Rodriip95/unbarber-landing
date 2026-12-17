@@ -38,7 +38,7 @@ Definidos una sola vez en `app/globals.css` (`@theme`). No se usan colores suelt
 | Antetítulo | Space Grotesk 700, mayúsculas, espaciado 0,12em | 11 → 12 px |
 | Botón | Space Grotesk 700, píldora | 14 px, alto 44 px |
 
-DM Serif Text existe solo en peso 400 (regular e itálica) en Google Fonts; los "semibold/bold" del diseño se resuelven con tamaño y contraste para no generar negritas sintéticas. Las fuentes se cargan con `next/font/google` (servidas desde el mismo dominio).
+DM Serif Text existe solo en peso 400 (regular e itálica) en Google Fonts; los "semibold/bold" del diseño se resuelven con tamaño y contraste para no generar negritas sintéticas. Las fuentes se cargan con `next/font/local` desde los paquetes `@fontsource` (servidas desde el mismo dominio, sin depender de Google Fonts en el build).
 
 ## Componentes
 
