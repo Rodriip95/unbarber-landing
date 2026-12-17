@@ -4,10 +4,21 @@ import type { Foto } from "@/content/fotos";
  * Espacio de foto con esquinas redondeadas. Sin `src` muestra un recuadro gris tipo skeleton
  * (decorativo, oculto para lectores de pantalla). Con `src` muestra la foto optimizada.
  */
-export function Photo({ foto, className = "", priority = false }: { foto: Foto; className?: string; priority?: boolean }) {
+export function Photo({
+  foto,
+  className = "",
+  priority = false,
+}: {
+  foto: Foto;
+  className?: string;
+  priority?: boolean;
+}) {
   if (!foto.src) {
     return (
-      <div aria-hidden="true" className={`relative overflow-hidden rounded-2xl bg-sage ${className}`}>
+      <div
+        aria-hidden="true"
+        className={`relative overflow-hidden rounded-2xl bg-sage ${className}`}
+      >
         <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-white/0 via-white/25 to-white/0" />
       </div>
     );

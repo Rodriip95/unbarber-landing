@@ -14,6 +14,14 @@
   --color-gray-text: #5b6560;
   --color-line: #d9d4cb;
   --color-line-dark: #3b4d46;
+  /* Colores de la app mobile (lib/theme/app_colors.dart) para las pantallas de ejemplo. */
+  --color-pine2: #233b32; /* tarjetas sobre fondo pino (modo barbero) */
+  --color-moss: #5a6e62; /* acento y botón del modo cliente */
+  --color-sage-soft: #e4e8e1;
+  --color-app-cream: #f6f3ee;
+  --color-app-paper: #fdf8ee;
+  --color-terra-soft: #f6e2db;
+  --color-ok: #3e7a4f;
 
   --font-display: var(--font-dm-serif), Georgia, serif;
   --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
@@ -38,6 +46,103 @@
   .font-display em {
     font-style: italic;
   }
+}
+
+/* Animaciones de las pantallas de ejemplo. Se apagan con "reducir movimiento". */
+@keyframes pin-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -140%);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -92%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+}
+@keyframes notif-in {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+  16%,
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.anim-pin {
+  transform: translate(-50%, -100%);
+  animation: pin-drop 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+.anim-notif {
+  animation: notif-in 7s ease-in-out infinite;
+}
+.anim-msg {
+  animation: msg-in 0.5s ease-out both;
+}
+.anim-typing > span {
+  animation: typing 1.2s infinite;
+}
+.anim-typing > span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.anim-typing > span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.anim-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+/* Carrusel horizontal en el celu (como Pendientes en la app). */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

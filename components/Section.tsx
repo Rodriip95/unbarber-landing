@@ -18,7 +18,9 @@ export function Section({
 }) {
   return (
     <section id={id} className={`scroll-mt-20 ${bgs[bg]}`}>
-      <div className={`mx-auto max-w-[1200px] px-4 py-16 md:px-10 md:py-24 ${className}`}>{children}</div>
+      <div className={`mx-auto max-w-[1200px] px-4 py-16 md:px-10 md:py-24 ${className}`}>
+        {children}
+      </div>
     </section>
   );
 }
@@ -46,7 +48,9 @@ export function Title({
       {accent && (
         <>
           {children && !block ? " " : null}
-          <em className={`${dark ? "text-peach" : "text-red"} ${block ? "block" : ""}`}>{accent}</em>
+          <em className={`${dark ? "text-peach" : "text-red"} ${block ? "block" : ""}`}>
+            {accent}
+          </em>
         </>
       )}
     </As>

@@ -3,7 +3,9 @@ import { Logo } from "./Header";
 import { config } from "@/lib/config";
 import { fotos, type Foto } from "@/content/fotos";
 
-const creditos = Object.values(fotos as Record<string, Foto>).flatMap((f) => (f.credito ? [f.credito] : []));
+const creditos = Object.values(fotos as Record<string, Foto>).flatMap((f) =>
+  f.credito ? [f.credito] : [],
+);
 
 export function Footer() {
   return (
@@ -18,7 +20,10 @@ export function Footer() {
             </a>
           </p>
         </div>
-        <nav aria-label="Legales" className="flex flex-wrap items-start gap-x-6 gap-y-2 text-xs font-bold md:justify-end">
+        <nav
+          aria-label="Legales"
+          className="flex flex-wrap items-start gap-x-6 gap-y-2 text-xs font-bold md:justify-end"
+        >
           <Link href="/terminos" className="hover:text-peach">
             Términos
           </Link>

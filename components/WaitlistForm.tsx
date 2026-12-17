@@ -30,8 +30,10 @@ export function WaitlistForm() {
     const consentimiento = fd.get("consentimiento") === "on";
 
     const errs: Errors = {};
-    if (!esEmail(contacto) && !esWhatsapp(contacto)) errs.contacto = "Poné un email o un WhatsApp válido.";
-    if (!barrio) errs.barrio = "Elegí tu barrio.";
+    if (!esEmail(contacto) && !esWhatsapp(contacto))
+      errs.contacto = "Poné un email o un WhatsApp válido.";
+    if (!barrio)
+      errs.barrio = barrios.length ? "Elegí tu barrio." : "Escribí tu barrio o localidad.";
     if (!consentimiento) errs.consentimiento = "Necesitamos tu permiso para avisarte.";
     setErrors(errs);
     if (Object.keys(errs).length) return;
@@ -58,47 +60,82 @@ export function WaitlistForm() {
 
   if (estado === "ok") {
     return (
-      <p role="status" className="rounded-2xl border border-line bg-paper p-6 font-display text-2xl">
-        Listo. Te avisamos cuando abra en {barrioOk}.
+      <p
+        role="status"
+        className="rounded-2xl border border-line bg-paper p-6 font-display text-2xl"
+      >
+        Listo. Te avisamos cuando puedas descargar Unbarber{barrioOk ? ` en ${barrioOk}` : ""}.
       </p>
     );
   }
 
   return (
     <form onSubmit={onSubmit} noValidate className={formCardClass}>
-      <Field id="contacto" name="contacto" label="Email o WhatsApp" autoComplete="email" error={errors.contacto} />
-      <div>
-        <label htmlFor="barrio" className="mb-1.5 block text-sm font-bold">
-          Barrio
-        </label>
-        <select id="barrio" name="barrio" className={inputClass} defaultValue="" onChange={(e) => setOtro(e.target.value === "otro")}>
-          <option value="" disabled>
-            Elegí tu barrio
-          </option>
-          {barrios.map((b) => (
-            <option key={b.slug} value={b.slug}>
-              {b.nombre}
-            </option>
-          ))}
-          <option value="otro">Otro</option>
-        </select>
-        <div hidden={!otro} className="mt-2">
-          <label htmlFor="barrio_otro" className="sr-only">
-            ¿Qué barrio?
+      <Field
+        id="contacto"
+        name="contacto"
+        label="Email o WhatsApp"
+        autoComplete="email"
+        error={errors.contacto}
+      />
+      {barrios.length === 0 ? (
+        <Field
+          id="barrio"
+          name="barrio"
+          label="Barrio o localidad"
+          autoComplete="address-level2"
+          error={errors.barrio}
+        />
+      ) : (
+        <div>
+          <label htmlFor="barrio" className="mb-1.5 block text-sm font-bold">
+            Barrio
           </label>
-          <input id="barrio_otro" name="barrio_otro" placeholder="¿Qué barrio?" maxLength={60} className={inputClass} />
+          <select
+            id="barrio"
+            name="barrio"
+            className={inputClass}
+            defaultValue=""
+            onChange={(e) => setOtro(e.target.value === "otro")}
+          >
+            <option value="" disabled>
+              Elegí tu barrio
+            </option>
+            {barrios.map((b) => (
+              <option key={b.slug} value={b.slug}>
+                {b.nombre}
+              </option>
+            ))}
+            <option value="otro">Otro</option>
+          </select>
+          <div hidden={!otro} className="mt-2">
+            <label htmlFor="barrio_otro" className="sr-only">
+              ¿Qué barrio?
+            </label>
+            <input
+              id="barrio_otro"
+              name="barrio_otro"
+              placeholder="¿Qué barrio?"
+              maxLength={60}
+              className={inputClass}
+            />
+          </div>
+          {errors.barrio && <p className="mt-1 text-sm font-bold text-red">{errors.barrio}</p>}
         </div>
-        {errors.barrio && <p className="mt-1 text-sm font-bold text-red">{errors.barrio}</p>}
-      </div>
+      )}
       <Checkbox id="consentimiento" name="consentimiento" error={errors.consentimiento}>
-        Acepto que Unbarber use estos datos para avisarme cuando abra en mi zona. Ver la{" "}
+        Acepto que Unbarber use estos datos para avisarme cuando pueda descargar la app. Ver la{" "}
         <Link href="/privacidad" className="underline">
           Política de Privacidad
         </Link>
         .
       </Checkbox>
       {errors.envio && <p className="text-sm font-bold text-red">{errors.envio}</p>}
-      <button type="submit" disabled={estado === "enviando"} className={`${buttonClass("solid")} justify-self-start px-8`}>
+      <button
+        type="submit"
+        disabled={estado === "enviando"}
+        className={`${buttonClass("solid")} justify-self-start px-8`}
+      >
         {estado === "enviando" ? "Guardando" : "Avisame"}
       </button>
     </form>

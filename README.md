@@ -87,7 +87,7 @@ Mercado Pago no está dentro de Firebase: el link de pago se maneja desde la app
 
 ## Membresía
 
-$20.000, pago único, por Mercado Pago. Hoy con promoción de 100 % que se controla desde Remote Config. La landing siempre muestra el precio normal y, aparte, la promoción vigente (requisito legal, ver `docs/specs/05-legal.md`).
+USD 5, pago único, por Mercado Pago (Rodri, 17 dic 2026; antes $20.000). Más adelante, una membresía mensual opcional de USD 1 con funciones extra, a definir. El precio y una promo opcional se controlan desde Remote Config (`membership_price_usd`, `membership_promo_percent`). La landing siempre muestra el precio normal y, aparte, la promoción vigente (requisito legal, ver `docs/specs/05-legal.md`).
 
 ## Pendientes de Rodri que bloquean contenido
 

@@ -36,7 +36,7 @@ export function RegistroLink({
   );
 }
 
-/** Botón principal de clientes: "Buscar barbero" o ir a la lista de espera. */
+/** Botón principal de clientes: "Buscar barbero" o anotarse para probar la app. */
 export function ClientesCta({
   ubicacion,
   className = "",
@@ -58,8 +58,8 @@ export function ClientesCta({
     );
   }
   return (
-    <Link href="/#zona" className={`${buttonClass(variant)} ${className}`}>
-      Avisame cuando esté en mi zona
+    <Link href="/#sumate" className={`${buttonClass(variant)} ${className}`}>
+      Quiero probar la app
     </Link>
   );
 }

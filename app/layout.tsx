@@ -22,7 +22,8 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),
   title: "Unbarber · Tu barbero a la vuelta de la esquina",
-  description: "Unbarber conecta barberos con vecinos que buscan un corte. Cortate hoy o sacá turno desde el celu.",
+  description:
+    "Unbarber conecta barberos con vecinos que buscan un corte. Cortate hoy o sacá turno desde el celu.",
   openGraph: { siteName: "Unbarber", locale: "es_AR", type: "website" },
 };
 

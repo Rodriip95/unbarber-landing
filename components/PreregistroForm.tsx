@@ -22,7 +22,8 @@ export function PreregistroForm() {
     const v = (k: string) => String(fd.get(k) ?? "").trim();
     const errs: Errors = {};
     if (!v("nombre")) errs.nombre = "Poné tu nombre.";
-    if (!/^\+?[\d\s-]{8,20}$/.test(v("whatsapp"))) errs.whatsapp = "Poné un WhatsApp válido, con código de área.";
+    if (!/^\+?[\d\s-]{8,20}$/.test(v("whatsapp")))
+      errs.whatsapp = "Poné un WhatsApp válido, con código de área.";
     if (!v("barrio")) errs.barrio = "Poné tu barrio.";
     if (fd.get("terminos") !== "on") errs.terminos = "Tenés que aceptar los Términos.";
     setErrors(errs);
@@ -50,7 +51,10 @@ export function PreregistroForm() {
 
   if (estado === "ok") {
     return (
-      <p role="status" className="rounded-2xl border border-line bg-paper p-6 font-display text-2xl">
+      <p
+        role="status"
+        className="rounded-2xl border border-line bg-paper p-6 font-display text-2xl"
+      >
         Listo. Te escribimos por WhatsApp para terminar tu alta.
       </p>
     );
@@ -59,7 +63,14 @@ export function PreregistroForm() {
   return (
     <form onSubmit={onSubmit} noValidate className={formCardClass}>
       <Field id="nombre" name="nombre" label="Nombre" autoComplete="name" error={errors.nombre} />
-      <Field id="whatsapp" name="whatsapp" label="WhatsApp" type="tel" autoComplete="tel" error={errors.whatsapp} />
+      <Field
+        id="whatsapp"
+        name="whatsapp"
+        label="WhatsApp"
+        type="tel"
+        autoComplete="tel"
+        error={errors.whatsapp}
+      />
       <Field id="barrio" name="barrio" label="Barrio donde cortás" error={errors.barrio} />
       <Field id="instagram" name="instagram" label="Instagram (opcional)" />
       <Checkbox id="terminos" name="terminos" error={errors.terminos}>
@@ -74,7 +85,11 @@ export function PreregistroForm() {
         .
       </Checkbox>
       {errors.envio && <p className="text-sm font-bold text-red">{errors.envio}</p>}
-      <button type="submit" disabled={estado === "enviando"} className={`${buttonClass("solid")} justify-self-start px-8`}>
+      <button
+        type="submit"
+        disabled={estado === "enviando"}
+        className={`${buttonClass("solid")} justify-self-start px-8`}
+      >
         {estado === "enviando" ? "Guardando" : "Quiero sumarme"}
       </button>
     </form>

@@ -9,10 +9,12 @@ const list = (v?: string) =>
 export const config = {
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "https://app.unbarber.com.ar",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://unbarber.com.ar",
-  registroMode: (process.env.NEXT_PUBLIC_REGISTRO_MODE ?? "app") as "app" | "preregistro",
+  /** "preregistro" mientras la app mobile no esté en las tiendas (formulario propio de la landing). */
+  registroMode: (process.env.NEXT_PUBLIC_REGISTRO_MODE ?? "preregistro") as "app" | "preregistro",
   clientesMode: (process.env.NEXT_PUBLIC_CLIENTES_MODE ?? "espera") as "espera" | "abierto",
   zonasAbiertas: list(process.env.NEXT_PUBLIC_ZONAS_ABIERTAS),
-  zonaPiloto: process.env.NEXT_PUBLIC_ZONA_PILOTO ?? "[zona piloto]",
+  /** Dónde funciona la app hoy: los 48 barrios de CABA y las localidades de provincia. */
+  zonaPiloto: process.env.NEXT_PUBLIC_ZONA_PILOTO ?? "Buenos Aires",
   titular: process.env.NEXT_PUBLIC_TITULAR ?? "[Titular legal]",
   cuit: process.env.NEXT_PUBLIC_CUIT ?? "[CUIT]",
   contactoEmail: process.env.NEXT_PUBLIC_CONTACTO_EMAIL ?? "hola@unbarber.com.ar",
@@ -22,10 +24,14 @@ export const config = {
   versionTerminos: "2027-01-11",
 };
 
-/** Valores de la membresía si Remote Config todavía no respondió o no está configurado. */
+/**
+ * Membresía de barberos (Rodri, 17 dic 2026): pago único de USD 5.
+ * Más adelante habrá una membresía mensual opcional ("plus") con funciones extra, sin definir.
+ * Valores por defecto si Remote Config todavía no respondió o no está configurado.
+ */
 export const membershipDefaults = {
-  priceArs: Number(process.env.NEXT_PUBLIC_MEMBERSHIP_PRICE_ARS ?? 20000),
-  promoPercent: Number(process.env.NEXT_PUBLIC_MEMBERSHIP_PROMO_PERCENT ?? 100),
+  priceUsd: Number(process.env.NEXT_PUBLIC_MEMBERSHIP_PRICE_USD ?? 5),
+  promoPercent: Number(process.env.NEXT_PUBLIC_MEMBERSHIP_PROMO_PERCENT ?? 0),
   promoUntil: process.env.NEXT_PUBLIC_MEMBERSHIP_PROMO_UNTIL ?? "",
 };
 

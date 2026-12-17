@@ -1,7 +1,15 @@
 import type { ReactNode } from "react";
 import { Header } from "./Header";
 
-export function LegalPage({ title, version, children }: { title: string; version: string; children: ReactNode }) {
+export function LegalPage({
+  title,
+  version,
+  children,
+}: {
+  title: string;
+  version: string;
+  children: ReactNode;
+}) {
   return (
     <>
       <Header />

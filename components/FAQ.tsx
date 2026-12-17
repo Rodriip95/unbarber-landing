@@ -9,7 +9,10 @@ export function FAQ({ items }: { items: Faq[] }) {
         <details key={f.q} id={f.id} className="group border-b border-line">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-bold md:text-base">
             {f.q}
-            <span className="text-lg leading-none transition-transform group-open:rotate-45" aria-hidden="true">
+            <span
+              className="text-lg leading-none transition-transform group-open:rotate-45"
+              aria-hidden="true"
+            >
               +
             </span>
           </summary>

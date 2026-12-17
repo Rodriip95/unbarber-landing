@@ -13,8 +13,8 @@ export default function Arrepentimiento() {
           Botón de <em className="text-red">arrepentimiento</em>
         </h1>
         <p className="mt-4 text-lg">
-          Si pagaste la membresía hace 10 días corridos o menos, podés pedir la devolución. No hace falta explicar el
-          motivo ni iniciar sesión.
+          Si pagaste la membresía hace 10 días corridos o menos, podés pedir la devolución. No hace
+          falta explicar el motivo ni iniciar sesión.
         </p>
         <div className="mt-8">
           <ArrepentimientoForm />

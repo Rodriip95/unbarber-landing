@@ -10,7 +10,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha · `[!]` bloqueada (dic
 
 Sin esto no se puede publicar contenido final. El código puede avanzar con marcadores `[ ]`.
 
-- [x] **NEG-01** Precio de la membresía: $20.000, pago único, Mercado Pago, promo 100 % por Remote Config.
+- [x] **NEG-01** Precio de la membresía: USD 5, pago único, Mercado Pago (17 dic 2026; antes $20.000). Mensual opcional de USD 1 más adelante.
 - [x] **LAN-31** Alcance de la promo: vale para quien se registra mientras está vigente y la conserva.
 - [!] **NEG-02** Duración de la prueba (días o cantidad de clientes). *Bloquea LAN-04.*
 - [!] **MKT-01** Zona piloto y lista de barrios. *Bloquea LAN-02, LAN-06, LAN-09.*

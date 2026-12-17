@@ -15,7 +15,13 @@ export function Field({
       <label htmlFor={id} className="mb-1.5 block text-sm font-bold">
         {label}
       </label>
-      <input id={id} className={inputClass} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} {...rest} />
+      <input
+        id={id}
+        className={inputClass}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-err` : undefined}
+        {...rest}
+      />
       {error && (
         <p id={`${id}-err`} className="mt-1 text-sm font-bold text-red">
           {error}
